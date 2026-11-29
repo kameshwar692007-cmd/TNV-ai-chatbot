@@ -106,7 +106,7 @@ Copy the generated API key (starts with `tnv_...`) into `.env`:
 TNV_API_KEY=your_generated_key_here
 INFERENCE_URL=http://127.0.0.1:8080/v1/chat/completions
 MODEL_NAME=DeepSeek-R1-Distill-Qwen-1.5B
-MAX_OUTPUT_TOKENS=256
+MAX_OUTPUT_TOKENS=1024
 INFERENCE_TIMEOUT_SECONDS=180
 ALLOWED_ORIGINS=http://localhost:5173
 ```
@@ -178,6 +178,12 @@ PASS live DeepSeek response in 4.24s; model=DeepSeek-R1-Distill-Qwen-1.5B
 ```
 
 ---
+
+## DeepSeek final-answer handling
+
+Flask strips completed model reasoning blocks before returning an answer to React. Incomplete reasoning blocks and generation stopped by the output-token limit are reported as errors rather than displayed as unfinished text.
+
+For existing local installations, update backend/.env to MAX_OUTPUT_TOKENS=1024 and restart Flask; pulling this branch does not overwrite local .env files. Longer output may require more inference time. Run python -m pytest from backend/ to check regression tests.
 
 ## Security Best Practices
 
