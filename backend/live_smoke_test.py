@@ -33,7 +33,7 @@ def main():
     status, body = request_json(f'{root}/health')
     assert status == 200, (status, body)
     print('PASS /health')
-    payload = {'messages': [{'role': 'user', 'content': 'What is 2+2? Answer in one sentence.'}], 'max_tokens': 80}
+    payload = {'messages': [{'role': 'user', 'content': 'What is 2+2? Answer in one sentence.'}], 'max_tokens': 512}
     status, body = request_json(f'{root}/v1/chat', payload, key='intentionally-wrong-key')
     assert status == 401, (status, body)
     print('PASS rejects invalid key')
