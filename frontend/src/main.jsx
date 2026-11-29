@@ -20,7 +20,7 @@ function App(){
     setError('');setInput('');
     const next=[...messages,{role:'user',content:text}];setMessages(next);setLoading(true);
     try{
-      const r=await fetch('/v1/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${apiKey}`},body:JSON.stringify({messages:next.slice(-12),max_tokens:256})});
+      const r=await fetch('/v1/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${apiKey}`},body:JSON.stringify({messages:next.slice(-12),max_tokens:1024})});
       const data=await r.json();
       if(!r.ok)throw new Error(data.error||`HTTP ${r.status}`);
       setMessages(old=>[...old,{role:'assistant',content:data.reply}]);
