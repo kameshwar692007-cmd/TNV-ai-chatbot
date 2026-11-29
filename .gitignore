@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+.venv/
+venv/
+ENV/
+.pytest_cache/
+
+# Environment and Secrets (CRITICAL: NEVER COMMIT SECRETS)
+backend/.env
+.env
+*.env
+.env.local
+
+# Node / Vite
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Large Model Weights and Binaries
+*.gguf
+*.bin
+*.safetensors
+*.onnx
+models/
+C:\models/
+
+# OS and Editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
